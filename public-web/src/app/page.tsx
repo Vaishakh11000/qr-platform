@@ -25,10 +25,7 @@ export default function Home() {
 
       <header className="border-b border-slate-200/80 bg-white/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <div>
-            <p className="text-sm font-bold tracking-[0.16em] text-[#243b4a]">PRODUCT INFORMATION</p>
-            <p className="mt-1 text-[10px] tracking-[0.2em] text-slate-500">QR PRODUCT EXPERIENCE</p>
-          </div>
+          <img src="/vinsak-logo.png" alt="VINSAK" className="h-auto w-40 rounded-md bg-white p-1 object-contain" />
           <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
             Scan to connect
           </span>

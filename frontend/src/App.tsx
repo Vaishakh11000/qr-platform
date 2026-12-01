@@ -207,14 +207,9 @@ function App({ admin, onLogout }: AppProps) {
         }`}
       >
         <div className="flex h-[76px] items-center justify-between border-b border-white/[0.07] px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-500/20">
-              <QrCode size={21} />
-            </div>
-            <div>
-              <p className="text-[15px] font-semibold tracking-wide">QR Platform</p>
-              <p className="text-[10px] tracking-[0.18em] text-slate-500">ADMIN CONSOLE</p>
-            </div>
+          <div className="flex min-w-0 flex-col items-start gap-1">
+            <img src="/vinsak-logo-dark.png" alt="VINSAK" className="h-auto w-36 object-contain" />
+            <p className="ml-0.5 text-[9px] tracking-[0.18em] text-slate-500">ADMIN CONSOLE</p>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
@@ -489,7 +484,7 @@ function App({ admin, onLogout }: AppProps) {
           )}
 
           <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/[0.06] pt-5 text-[10px] text-slate-600 sm:flex-row">
-            <span>QR Platform Admin Console</span>
+            <span>VINSAK Admin Console</span>
             <span>Live dashboard data · System health monitoring</span>
           </footer>
         </main>

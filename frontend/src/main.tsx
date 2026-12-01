@@ -97,16 +97,9 @@ function AuthGate() {
       <div className="relative grid w-full max-w-[950px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101827] shadow-2xl shadow-black/30 md:grid-cols-2">
         <div className="hidden flex-col justify-between bg-gradient-to-br from-blue-600/20 via-[#111d33] to-[#101827] p-10 md:flex">
           <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500 text-white">
-                <QrCode size={23} />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">QR Platform</p>
-                <p className="text-[10px] tracking-[0.18em] text-slate-500">
-                  ADMIN CONSOLE
-                </p>
-              </div>
+            <div className="flex flex-col items-start gap-1.5">
+              <img src="/vinsak-logo-dark.png" alt="VINSAK" className="h-auto w-40 object-contain" />
+              <p className="ml-1 text-[10px] tracking-[0.18em] text-slate-500">ADMIN CONSOLE</p>
             </div>
 
             <div className="mt-24">
@@ -130,16 +123,9 @@ function AuthGate() {
 
         <div className="flex flex-col justify-center p-7 sm:p-10">
           <div className="mb-9 md:hidden">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500 text-white">
-                <QrCode size={22} />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">QR Platform</p>
-                <p className="text-[10px] tracking-[0.18em] text-slate-500">
-                  ADMIN CONSOLE
-                </p>
-              </div>
+            <div className="flex flex-col items-start gap-1.5">
+              <img src="/vinsak-logo-dark.png" alt="VINSAK" className="h-auto w-40 object-contain" />
+              <p className="ml-1 text-[10px] tracking-[0.18em] text-slate-500">ADMIN CONSOLE</p>
             </div>
           </div>
 

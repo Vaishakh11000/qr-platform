@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Product Information | QR Product Experience",
+  title: "VINSAK | Product Information",
   description: "Open product information, specifications and files from a product QR code.",
 };
 

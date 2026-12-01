@@ -671,12 +671,7 @@ export default function ScanPage({ token }: { token: string }) {
     <main className="min-h-screen bg-[#f5f6f7] text-[#202a32]">
       <header className="border-b border-[#dce1e5] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-          <div>
-            <p className="text-lg font-bold tracking-tight">PRODUCT INFORMATION</p>
-            <p className="text-xs tracking-[0.2em] text-slate-500">
-              DIGITAL PRODUCT CATALOGUE
-            </p>
-          </div>
+          <img src="/vinsak-logo.png" alt="VINSAK" className="h-auto w-40 rounded-md bg-white p-1 object-contain" />
           <span
             role="status"
             aria-live="polite"
