@@ -31,15 +31,12 @@ function normalizeGeoJsonBoundary(value: unknown): RegionBoundaryGeometry {
     if (!Array.isArray(object.features) || object.features.length === 0) {
       throw new Error('The GeoJSON FeatureCollection has no features.')
     }
-    const polygons: unknown[][] = []
-    for (const feature of object.features) {
-      const geometry = normalizeGeoJsonBoundary(
-        feature && typeof feature === 'object' ? (feature as Record<string, unknown>).geometry : feature,
+    if (object.features.length !== 1) {
+      throw new Error(
+        `This collection has ${object.features.length} district features. Save each feature on its own matching region so GPS scans can distinguish them.`,
       )
-      if (geometry.type === 'Polygon') polygons.push(geometry.coordinates)
-      else polygons.push(...geometry.coordinates as unknown[][])
     }
-    return { type: 'MultiPolygon', coordinates: polygons }
+    return normalizeGeoJsonBoundary(object.features[0])
   }
 
   if ((object.type === 'Polygon' || object.type === 'MultiPolygon') && Array.isArray(object.coordinates)) {
@@ -227,7 +224,7 @@ function RegionsPage({ searchTargetId, searchTargetNonce }: { searchTargetId?: s
     setBoundarySaving(true)
     setBoundaryError('')
     try {
-      const geometry = JSON.parse(boundaryJson) as RegionBoundaryGeometry
+      const geometry = normalizeGeoJsonBoundary(JSON.parse(boundaryJson))
       const result = await saveRegionBoundary(boundaryRegion.id, geometry)
       setBoundaryExists(true)
       setBoundaryJson(JSON.stringify(result.geometry, null, 2))
@@ -350,7 +347,7 @@ function RegionsPage({ searchTargetId, searchTargetNonce }: { searchTargetId?: s
 
       {boundaryRegion && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setBoundaryRegion(null) }}>
         <section className="w-full max-w-2xl rounded-2xl border border-white/10 bg-[#101827] p-6 shadow-2xl">
-          <div className="mb-4 flex items-start justify-between gap-4"><div><h3 className="text-lg font-semibold text-white">Scan boundary · {boundaryRegion.name}</h3><p className="mt-1 text-xs text-slate-400">Paste a GeoJSON Polygon or MultiPolygon. Coordinates must be longitude, latitude pairs in WGS84.</p></div><button onClick={() => setBoundaryRegion(null)} aria-label="Close boundary editor" className="text-slate-500 hover:text-white"><X size={18} /></button></div>
+          <div className="mb-4 flex items-start justify-between gap-4"><div><h3 className="text-lg font-semibold text-white">Scan boundary · {boundaryRegion.name}</h3><p className="mt-1 text-xs text-slate-400">Paste a GeoJSON Polygon, MultiPolygon, or single Feature. Use one district feature per region. Coordinates must be longitude, latitude pairs in WGS84.</p></div><button onClick={() => setBoundaryRegion(null)} aria-label="Close boundary editor" className="text-slate-500 hover:text-white"><X size={18} /></button></div>
           {boundaryLoading ? <div className="flex items-center gap-2 py-10 text-sm text-slate-400"><LoaderCircle size={16} className="animate-spin" />Loading boundary…</div> : <form onSubmit={(event) => void handleSaveBoundary(event)}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-[#0b1220] p-3"><label className="text-xs text-slate-400">Import GeoJSON<input type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={(event) => void importBoundaryFile(event)} className="mt-1.5 block max-w-full text-[10px] text-slate-400 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-[10px] file:text-slate-200" /></label><button type="button" disabled={!boundaryJson.trim()} onClick={downloadBoundary} className="rounded-md border border-white/10 px-3 py-2 text-[10px] text-slate-300 disabled:opacity-40">Download GeoJSON</button></div>
             <label className="block text-xs text-slate-400">GeoJSON geometry<textarea required rows={14} value={boundaryJson} onChange={(event) => setBoundaryJson(event.target.value)} placeholder={'{\n  "type": "Polygon",\n  "coordinates": [[[72.8, 18.9], [73.0, 18.9], [73.0, 19.1], [72.8, 19.1], [72.8, 18.9]]] \n}'} className="mt-2 w-full rounded-lg border border-white/10 bg-[#0b1220] px-3 py-3 font-mono text-xs leading-relaxed text-slate-200 outline-none focus:border-blue-500/50" /></label>

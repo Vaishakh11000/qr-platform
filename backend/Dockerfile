@@ -8,8 +8,8 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq5 \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system qrapp \
-    && useradd --system --gid qrapp --home-dir /app qrapp \
+    && groupadd --gid 1000 qrapp \
+    && useradd --uid 1000 --gid qrapp --home-dir /app --no-create-home qrapp \
     && mkdir -p /data/media
 
 COPY backend/requirements.txt /app/requirements.txt
